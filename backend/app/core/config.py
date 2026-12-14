@@ -31,8 +31,6 @@ class Settings(BaseSettings):
 
     frontend_origin: str = "http://localhost:3000"
     frontend_origins: str = (
-        "https://varundutia.live,"
-        "https://www.varundutia.live,"
         "https://varundutia-portfolio.vercel.app"
     )
     frontend_origin_regex: str = r"https://.*\.vercel\.app"
