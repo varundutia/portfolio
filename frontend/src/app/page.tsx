@@ -63,28 +63,52 @@ const operatingScope = [
 
 const workExperience = [
   {
+    role: "Software Developer",
+    organization: "FarmBiddy",
+    period: "July 2026 - Present",
+    location: "Dublin, Ireland",
+    highlights: [
+      "Building backend services and document management workflows using Python, FastAPI, and PostgreSQL for an early-stage agritech product.",
+      "Designed and implemented a document registry supporting batch uploads, metadata extraction, and document ingestion.",
+      "Exploring chunking, embeddings, and metadata-driven retrieval to support RAG capabilities for an AI-powered assistant.",
+      "Contributing to secure document storage and retrieval using AWS S3, with iterative development using Docker, Git, and GitHub.",
+      "Preparing to contribute to React Native mobile application development.",
+    ],
+  },
+  {
     role: "Senior Software Developer",
-    organization: "Devaseva (DonateKart)",
+    organization: "Devaseva",
     period: "March 2022 - August 2025",
     location: "Hyderabad, India",
-    summary:
-      "Built full-stack product systems for 15,000+ users, including Razorpay payments, sub-200ms APIs, JWT/RBAC admin tools, and revenue-focused product features.",
+    highlights: [
+      "Owned end-to-end delivery of production features across React/Next.js web applications, Node.js/NestJS backend services, and Flutter mobile apps.",
+      "Built a payment microservice processing transactions across 15,000+ customer bookings. Reduced payment failures by approximately 25% through idempotent retries, webhook reconciliation, and Razorpay integration using NestJS and MySQL.",
+      "Implemented JWT, Google OAuth, and role-based access control for customer and admin workflows.",
+      "Led the DevaSeva iOS app release, improved crash-free rate and launch time, and added analytics visibility through Firebase Crashlytics.",
+      "Delivered Re-Order, Add-Ons, Service Charge, and Campaign Pages to support repeat purchases and checkout conversion. Improved landing pages and booking flows with skeleton loaders and reduced layout shift.",
+      "Integrated MoEngage, Google Analytics, and Firebase Crashlytics, and built internal admin and reporting tools to reduce manual operational work.",
+    ],
   },
   {
     role: "Project Engineer",
     organization: "Wipro Limited",
     period: "July 2021 - March 2022",
     location: "Chennai, India",
-    summary:
-      "Built backend reporting pipelines integrating SAP and MSSQL systems, improving reliability through data transformation optimisation.",
+    highlights: [
+      "Wrote and optimised SQL queries for enterprise data transformation, validation, and integration, identifying inconsistencies and edge cases across millions of records.",
+      "Configured variable mappings and validated transformation rules in SAP PI middleware. Collaborated with ABAP developers on backend data workflows and function modules connecting SAP and external systems.",
+      "Worked with stakeholders to define data requirements, document system flows, and contribute to technical design decisions.",
+    ],
   },
   {
-    role: "Internship Experience",
-    organization: "BeyondX, Metta Studio, Play And Shine Foundation, The Sparks Foundation",
-    period: "August 2020 - July 2021",
-    location: "India",
-    summary:
-      "Delivered early web, Python, Android, React Native, Node.js, Firebase, and AWS work across internship and founding-member technology roles.",
+    role: "Founding Member - Technology",
+    organization: "Metta Studio",
+    period: "January 2021 - July 2021",
+    location: "Mumbai, India",
+    highlights: [
+      "Built cross-platform mobile apps using React Native and Android Java, with Node.js and SQL backend APIs.",
+      "Deployed development, staging, and production environments using AWS S3, Lambda, and RDS, contributing as an early engineering member during the product launch phase.",
+    ],
   },
 ];
 
@@ -404,13 +428,13 @@ export default async function Home() {
           <SectionIntro
             eyebrow="Experience"
             title="Production-minded engineering across services, apps, and operating workflows."
-            description="A concise view of professional experience, internship background, and education, without exposing the underlying document library."
+            description="Professional roles across backend services, full-stack products, mobile applications, and AI-oriented document workflows, alongside academic background."
           />
           <div className="grid gap-4 lg:grid-cols-2">
             <div className="rounded-lg border border-border/70 bg-card p-5">
               <div className="mb-4">
                 <p className="font-mono text-xs uppercase text-muted-foreground">Work Experience</p>
-                <h3 className="mt-2 text-lg font-semibold tracking-tight">Engineering roles and internships</h3>
+                <h3 className="mt-2 text-lg font-semibold tracking-tight">Professional engineering roles</h3>
               </div>
               <div className="grid gap-4">
                 {workExperience.map((item) => (
@@ -424,7 +448,11 @@ export default async function Home() {
                       </div>
                       <p className="shrink-0 font-mono text-xs uppercase text-muted-foreground">{item.period}</p>
                     </div>
-                    <p className="mt-3 text-sm leading-6 text-muted-foreground">{item.summary}</p>
+                    <ul className="mt-3 list-disc space-y-2 pl-4 text-sm leading-6 text-muted-foreground">
+                      {item.highlights.map((highlight) => (
+                        <li key={highlight}>{highlight}</li>
+                      ))}
+                    </ul>
                   </article>
                 ))}
               </div>

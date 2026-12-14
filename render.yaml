@@ -30,7 +30,7 @@ services:
       - key: GEMINI_MAX_OUTPUT_TOKENS
         value: "512"
       - key: FRONTEND_ORIGIN
-        value: https://varundutia.live
+        value: https://varundutia-portfolio.vercel.app
       - key: FRONTEND_ORIGINS
         sync: false
       - key: STORAGE_DIR

@@ -26,8 +26,8 @@ LLM_PROVIDER=gemini
 GEMINI_API_KEY=<gemini api key>
 GEMINI_MODEL=gemini-3.5-flash-lite
 GEMINI_MAX_OUTPUT_TOKENS=512
-FRONTEND_ORIGIN=https://varundutia.live
-FRONTEND_ORIGINS=https://varundutia.live,https://www.varundutia.live
+FRONTEND_ORIGIN=https://varundutia-portfolio.vercel.app
+FRONTEND_ORIGINS=
 STORAGE_DIR=/app/storage
 ```
 
@@ -57,14 +57,16 @@ NEXT_PUBLIC_API_URL=https://<render-service>.onrender.com
 
 Set it for Production and Preview, then redeploy. Next.js bakes `NEXT_PUBLIC_*` values into the build, so changing this value requires a new deployment.
 
-## 3. Custom Domain
+## 3. Frontend Address
 
-Point `varundutia.live` at the Vercel project. Then make sure Render has:
+Use the frontend's Vercel address. The configuration uses `https://varundutia-portfolio.vercel.app`; if Vercel assigns a different address, update `FRONTEND_ORIGIN` on Render to match:
 
 ```bash
-FRONTEND_ORIGIN=https://varundutia.live
-FRONTEND_ORIGINS=https://varundutia.live,https://www.varundutia.live
+FRONTEND_ORIGIN=https://varundutia-portfolio.vercel.app
+FRONTEND_ORIGINS=
 ```
+
+No custom domain is required. Add any additional frontend addresses to `FRONTEND_ORIGINS` as a comma-separated list.
 
 ## 4. Common Issues
 
